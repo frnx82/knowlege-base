@@ -1,15 +1,14 @@
-# DEP MeshWorks / Morpher — MCP Server Opportunities Analysis
+ MCP Server Opportunities Analysis
 
-> **Context**: Detroit Engineered Products (DEP) MeshWorks is a CAE (Computer-Aided Engineering) platform specializing in mesh morphing, parametric modeling, and simulation process automation. This document analyzes potential MCP (Model Context Protocol) server integrations.
+> **Context**: CAE (Computer-Aided Engineering) platform specializing in mesh morphing, parametric modeling, and simulation process automation. This document analyzes potential MCP (Model Context Protocol) server integrations.
 
 ---
 
-## 1. What is DEP MeshWorks / Morpher?
+## 1. What is 
 
 | Aspect | Details |
 |--------|---------|
-| **Company** | Detroit Engineered Products (DEP) — HQ in Troy, Michigan |
-| **Product** | MeshWorks (platform) with Morpher (core module) |
+| **Product** | mesh (platform) with Morpher (core module) |
 | **Domain** | CAE pre/post-processing — automotive, aerospace, defense, energy |
 | **Core Capability** | Mesh morphing, shape parameterization, concept modeling, process automation |
 | **Solvers Supported** | LS-DYNA, Abaqus, Nastran, ANSYS, OptiStruct, PAM-CRASH, RADIOSS, Fluent, Star-CCM+, CONVERGE CFD |
@@ -21,13 +20,13 @@
 
 ## 2. MCP Server Opportunities
 
-Based on the MeshWorks architecture and CAE workflow pain points, here are **6 viable MCP server ideas** ranked by impact and feasibility:
+Based on the mesh architecture and CAE workflow pain points, here are **6 viable MCP server ideas** ranked by impact and feasibility:
 
 ---
 
-### 🥇 MCP Server #1: **MeshWorks Job Orchestrator**
+### 🥇 MCP Server #1: **mesh Job Orchestrator**
 
-**Problem it solves**: Engineers manually set up, launch, and monitor batch morphing/DOE jobs. No unified way for AI assistants to interact with the MeshWorks automation pipeline.
+**Problem it solves**: Engineers manually set up, launch, and monitor batch morphing/DOE jobs. No unified way for AI assistants to interact with the mesh automation pipeline.
 
 **MCP Tools (actions AI can invoke):**
 
@@ -47,7 +46,7 @@ Based on the MeshWorks architecture and CAE workflow pain points, here are **6 v
 | `jobs://history` | Historical job results with pass/fail status |
 | `templates://morph` | Available morphing templates and wizards |
 
-**Feasibility**: ⭐⭐⭐⭐ — MeshWorks already supports batch execution and process automation. MCP server would wrap the batch CLI/API.
+**Feasibility**: ⭐⭐⭐⭐ — mesh already supports batch execution and process automation. MCP server would wrap the batch CLI/API.
 
 ---
 
@@ -74,7 +73,7 @@ Based on the MeshWorks architecture and CAE workflow pain points, here are **6 v
 | `model://quality` | Last mesh quality report |
 | `model://loadcases` | Defined load cases and boundary conditions |
 
-**Feasibility**: ⭐⭐⭐ — Requires access to MeshWorks' model data structures. Could read solver deck files (Nastran .bdf, LS-DYNA .k files) directly if MeshWorks API isn't exposed.
+**Feasibility**: ⭐⭐⭐ — Requires access to mesh' model data structures. Could read solver deck files (Nastran .bdf, LS-DYNA .k files) directly if mesh API isn't exposed.
 
 ---
 
@@ -106,7 +105,7 @@ Based on the MeshWorks architecture and CAE workflow pain points, here are **6 v
 
 ### MCP Server #4: **Parametric Design Assistant**
 
-**Problem it solves**: Setting up parametric models in MeshWorks requires expertise. An AI assistant could help define parameters, suggest design variables, and set up optimization studies.
+**Problem it solves**: Setting up parametric models in mesh requires expertise. An AI assistant could help define parameters, suggest design variables, and set up optimization studies.
 
 **MCP Tools:**
 
@@ -118,7 +117,7 @@ Based on the MeshWorks architecture and CAE workflow pain points, here are **6 v
 | `suggest_parameters` | AI-suggest design variables based on model analysis | *"What should I parameterize for weight reduction?"* |
 | `export_parametric_model` | Export the parametric model for batch execution | *"Export the model ready for LS-OPT optimization"* |
 
-**Feasibility**: ⭐⭐⭐⭐ — MeshWorks' parametric engine is already a core feature. MCP would provide AI-accessible interface.
+**Feasibility**: ⭐⭐⭐⭐ — mesh' parametric engine is already a core feature. MCP would provide AI-accessible interface.
 
 ---
 
@@ -135,7 +134,7 @@ Based on the MeshWorks architecture and CAE workflow pain points, here are **6 v
 | `compare_geometries` | Compare current FE shape vs new CAD target | *"How much has the fender shape changed?"* |
 | `create_concept_model` | Cut, morph, stitch donor models to create concepts | *"Create a concept BIW using the sedan platform donor"* |
 
-**Feasibility**: ⭐⭐⭐ — This is MeshWorks' core value proposition. MCP would make it AI-accessible.
+**Feasibility**: ⭐⭐⭐ — This is mesh' core value proposition. MCP would make it AI-accessible.
 
 ---
 
@@ -161,7 +160,7 @@ Based on the MeshWorks architecture and CAE workflow pain points, here are **6 v
 | `guidelines://nvh` | NVH design guidelines |
 | `projects://archive` | Past project summaries and learnings |
 
-**Feasibility**: ⭐⭐⭐⭐⭐ — Doesn't require MeshWorks API. Can be built from existing documents, databases, and internal knowledge.
+**Feasibility**: ⭐⭐⭐⭐⭐ — Doesn't require mesh API. Can be built from existing documents, databases, and internal knowledge.
 
 ---
 
@@ -169,12 +168,12 @@ Based on the MeshWorks architecture and CAE workflow pain points, here are **6 v
 
 | Priority | MCP Server | Impact | Effort | Why |
 |----------|-----------|--------|--------|-----|
-| **1st** | 🧠 Engineering Knowledge Base | 🟢 High | 🟢 Low | No MeshWorks API needed. Instant value. Build from docs, material DBs, past projects |
+| **1st** | 🧠 Engineering Knowledge Base | 🟢 High | 🟢 Low | No mesh API needed. Instant value. Build from docs, material DBs, past projects |
 | **2nd** | 🔧 Job Orchestrator | 🟢 High | 🟡 Med | Wraps existing batch automation. Immediate productivity gain for DOE/morphing workflows |
 | **3rd** | 📊 Results Analyzer | 🟢 High | 🟡 Med | Automates the most tedious part of simulation — post-processing and reporting |
 | **4th** | 📐 Parametric Design Assistant | 🟡 Med | 🟡 Med | Enhances existing parametric capability with AI guidance |
 | **5th** | 🔍 Model Explorer | 🟡 Med | 🔴 High | Needs deep model access — useful but complex to implement |
-| **6th** | 🔗 CAD-CAE Bridge | 🟡 Med | 🔴 High | Core MeshWorks feature — MCP adds AI layer but needs tight integration |
+| **6th** | 🔗 CAD-CAE Bridge | 🟡 Med | 🔴 High | Core mesh feature — MCP adds AI layer but needs tight integration |
 
 ---
 
@@ -200,7 +199,7 @@ Based on the MeshWorks architecture and CAE workflow pain points, here are **6 v
         │            │            │              │
         ▼            ▼            ▼              ▼
 ┌──────────────┐ ┌────────┐ ┌──────────┐ ┌──────────────┐
-│ DEP MeshWorks│ │ FE/CFD │ │ Solver   │ │ Internal     │
+│ Mesh │ │ FE/CFD │ │ Solver   │ │ Internal     │
 │ Batch Mode / │ │ Model  │ │ Results  │ │ Documents,   │
 │ Process Auto │ │ Files  │ │ (d3plot, │ │ Material DB, │
 │              │ │ (.bdf, │ │  .odb,   │ │ Past Project │
@@ -212,10 +211,10 @@ Based on the MeshWorks architecture and CAE workflow pain points, here are **6 v
 
 ## 5. Quick-Win: Engineering Knowledge Base MCP Server
 
-This can be built **today** without any MeshWorks API access:
+This can be built **today** without any mesh API access:
 
 ```python
-# Skeleton: DEP Engineering Knowledge Base MCP Server
+# Skeleton:   Engineering Knowledge Base MCP Server
 # Protocol: JSON-RPC 2.0 over HTTP
 
 TOOLS = [
@@ -271,14 +270,14 @@ RESOURCES = [
 
 ## 6. Potential Q&A
 
-**Q: Does MeshWorks have a public API?**
+**Q: Does mesh have a public API?**
 > Not a traditional REST API. It has Process Automation (Record → Create-GUI → Plumb → Publish) and batch mode execution. MCP servers would wrap these mechanisms.
 
 **Q: What language should MCP servers be built in?**
 > Python is recommended — MCP SDKs exist for Python, and it integrates well with scientific/engineering tools (NumPy, SciPy for results parsing).
 
-**Q: Can this work without modifying MeshWorks itself?**
-> Yes. The Knowledge Base, Results Analyzer, and Model Explorer can all work by reading files (solver decks, results files, documents) without any MeshWorks code changes. The Job Orchestrator would use MeshWorks' existing batch mode interface.
+**Q: Can this work without modifying mesh itself?**
+> Yes. The Knowledge Base, Results Analyzer, and Model Explorer can all work by reading files (solver decks, results files, documents) without any mesh code changes. The Job Orchestrator would use mesh' existing batch mode interface.
 
 **Q: Which AI host would this connect to?**
 > Any MCP-compatible host: Claude Desktop, Cursor, Windsurf, or a custom engineering chat UI. The MCP protocol is host-agnostic.
