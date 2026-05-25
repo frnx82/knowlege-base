@@ -62,7 +62,7 @@ def create_morph_job(model_path: str, parameters: dict) -> str:
     
     # Call the C++ binary as a subprocess
     result = subprocess.run(
-        ["meshworks", "--batch", "--morph",
+        ["mesh", "--batch", "--morph",
          "--model", model_path,
          "--params", param_file],
         capture_output=True, text=True, timeout=300
@@ -89,7 +89,7 @@ def check_mesh_quality(model_file: str, part_name: str) -> dict:
     """Run mesh quality checks on a specific part."""
     
     result = subprocess.run(
-        ["meshworks", "--batch", "--quality-check",
+        ["mesh", "--batch", "--quality-check",
          "--model", model_file,
          "--part", part_name,
          "--output-format", "json"],
@@ -374,7 +374,7 @@ def get_model_summary(model_path: str) -> dict:
 
 ## Recommendation for DEP Morpher
 
-Given that MeshWorks/Morpher has **batch mode execution** and **process automation** already, here's the recommended approach by MCP server:
+Given that mesh/Morpher has **batch mode execution** and **process automation** already, here's the recommended approach by MCP server:
 
 | MCP Server | Pattern | Rationale |
 |------------|---------|-----------|
